@@ -1,0 +1,9 @@
+@prefix base: <https://repolex.ai/ontology/kit/base/> .
+@prefix lex:  <https://repolex.ai/ontology/git-lex/lex/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://repolex.ai/ontology/kit/base> a owl:Ontology ;
+    rdfs:label "git-lex Base Kit" ;
+    rdfs:comment "Minimal default kit. All repos have this." ;
+    owl:versionInfo "0.1" .
