@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.11.0" .
+    owl:versionInfo "0.12.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -22,7 +22,7 @@ git-lex:fileId a owl:ObjectProperty ;
 
 git-lex:Thing a owl:Class ;
     rdfs:label "Thing" ;
-    rdfs:comment "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, dateCreated, dateUpdated — have this as their domain." .
+    rdfs:comment "An entity with its own identity and lifetime, as opposed to the file that carries it. Counterpart to git-lex:File: a File is an ADDRESS (its id is a path, and dies on rename), a Thing is a LIFETIME (its id is its own, and survives moves). Authored document classes and derived graph-only classes are both Things. The universal properties — id, title, description, abstract, cue, relatedToId, dateCreated, dateUpdated, substrate — have this as their domain." .
 
 git-lex:id a owl:ObjectProperty ;
     rdfs:label "id" ;
@@ -59,6 +59,12 @@ git-lex:dateUpdated a owl:DatatypeProperty ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:date .
 
+git-lex:substrate a owl:DatatypeProperty ;
+    rdfs:label "substrate" ;
+    rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
+    rdfs:domain git-lex:Thing ;
+    rdfs:range xsd:string .
+
 git-lex:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
     rdfs:comment "WHEN to reach for this Thing — name a moment you will be IN, not a topic; a good cue has a verb in it. Multi-valued — one YAML list item each; do not repeat the key." ;
@@ -77,7 +83,8 @@ git-lex:Thing rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty git-lex:abstract    ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:description ; owl:maxCardinality 1 ] ,
     [ a owl:Restriction ; owl:onProperty git-lex:dateCreated ; owl:maxCardinality 1 ] ,
-    [ a owl:Restriction ; owl:onProperty git-lex:dateUpdated ; owl:maxCardinality 1 ] .
+    [ a owl:Restriction ; owl:onProperty git-lex:dateUpdated ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty git-lex:substrate   ; owl:maxCardinality 1 ] .
 
 git-lex:foldered a owl:AnnotationProperty ;
     rdfs:label "foldered" ;
@@ -152,12 +159,6 @@ git-lex:optionalKit a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "optionalKit" ;
     rdfs:comment "An optional kit installed in this repo (repo.yml `optional_kits:`). Multi-valued — one triple per kit." .
-
-git-lex:substrate a owl:DatatypeProperty ;
-    rdfs:domain git-lex:Repo ;
-    rdfs:range xsd:string ;
-    rdfs:label "substrate" ;
-    rdfs:comment "A harness substrate declared for this repo (repo.yml `substrates:`). Multi-valued — one triple per substrate." .
 
 git-lex:SpoEvent a owl:Class ;
     rdfs:label "SpoEvent" ;
