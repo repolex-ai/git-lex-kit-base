@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.12.0" .
+    owl:versionInfo "0.13.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -49,15 +49,15 @@ git-lex:description a owl:DatatypeProperty ;
 
 git-lex:dateCreated a owl:DatatypeProperty ;
     rdfs:label "dateCreated" ;
-    rdfs:comment "The date this document was first written, YYYY-MM-DD. Set once at birth; never update it — dateUpdated carries the changes." ;
+    rdfs:comment "When this document was first written, ISO-8601 with offset. Maintained by git-lex — do not hand-edit." ;
     rdfs:domain git-lex:Thing ;
-    rdfs:range xsd:date .
+    rdfs:range xsd:dateTime .
 
 git-lex:dateUpdated a owl:DatatypeProperty ;
     rdfs:label "dateUpdated" ;
-    rdfs:comment "The date this document last changed, YYYY-MM-DD. Maintained by git-lex on save — do not hand-edit." ;
+    rdfs:comment "When this document last changed, ISO-8601 with offset. Maintained by git-lex on save — do not hand-edit." ;
     rdfs:domain git-lex:Thing ;
-    rdfs:range xsd:date .
+    rdfs:range xsd:dateTime .
 
 git-lex:substrate a owl:DatatypeProperty ;
     rdfs:label "substrate" ;
