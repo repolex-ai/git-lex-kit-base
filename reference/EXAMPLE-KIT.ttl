@@ -1,0 +1,79 @@
+@prefix garden:  <https://repolex.ai/ontology/garden/> .
+@prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+<https://repolex.ai/ontology/garden> a owl:Ontology ;
+    rdfs:label "Garden Kit Ontology" ;
+    rdfs:comment "What this kit is for, in one sentence." ;
+    owl:versionInfo "0.1.0" .
+
+garden:Plant a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Plant" ;
+    rdfs:comment "A plant under care: what it is, where it lives, how it is doing." ;
+    git-lex:authoringGuidance """
+## Condition
+What it looks like right now. Observations, not plans.
+
+## History
+What you have done to it, and when.
+""" .
+
+garden:plantId a owl:DatatypeProperty ;
+    rdfs:label "plantId" ;
+    rdfs:comment "Unique identifier for this plant — same as the filename." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range xsd:string .
+
+garden:wateredOn a owl:DatatypeProperty ;
+    rdfs:label "wateredOn" ;
+    rdfs:comment "The date this plant was last watered, YYYY-MM-DD." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range xsd:date .
+
+garden:HealthValue a rdfs:Datatype ;
+    owl:oneOf ( "thriving" "okay" "struggling" ) .
+
+garden:health a owl:DatatypeProperty ;
+    rdfs:label "health" ;
+    rdfs:comment "One of: thriving, okay, struggling." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range garden:HealthValue .
+
+garden:relatedToBedId a owl:ObjectProperty ;
+    rdfs:label "relatedToBedId" ;
+    rdfs:comment "The Bed this plant relates to, written <garden/Bed/identifier>." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range git-lex:Thing .
+
+garden:livesInBedId a owl:ObjectProperty ;
+    rdfs:label "livesInBedId" ;
+    rdfs:comment "The Bed this plant is planted in — the bed's bare bedId." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range garden:Bed .
+
+garden:companionPlantId a owl:ObjectProperty ;
+    rdfs:label "companionPlantId" ;
+    rdfs:comment "Multi-valued — one <garden/Plant/identifier> per list item; do not repeat the key." ;
+    rdfs:domain garden:Plant ;
+    rdfs:range git-lex:Thing .
+
+garden:Bed a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    rdfs:label "Bed" ;
+    rdfs:comment "A planting bed. Derived from the site survey; not hand-authored." .
+
+garden:bedId a owl:DatatypeProperty ;
+    rdfs:label "bedId" ;
+    rdfs:comment "Unique identifier for this bed." ;
+    rdfs:domain garden:Bed ;
+    rdfs:range xsd:string .
+
+garden:Plant rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty garden:plantId     ; owl:minCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty garden:plantId     ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty garden:health      ; owl:maxCardinality 1 ] ,
+    [ a owl:Restriction ; owl:onProperty garden:livesInBedId ; owl:maxCardinality 1 ] .
