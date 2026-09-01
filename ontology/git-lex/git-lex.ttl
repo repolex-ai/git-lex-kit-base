@@ -9,7 +9,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.16.0" .
+    owl:versionInfo "0.17.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -72,6 +72,18 @@ git-lex:substrate a owl:DatatypeProperty ;
     rdfs:comment "The model that last saved this document, as its exact id (claude-fable-5). Maintained by git-lex on save — do not hand-edit or guess it." ;
     rdfs:domain git-lex:Thing ;
     rdfs:range xsd:string .
+
+git-lex:Note a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Note" ;
+    rdfs:comment "The universal structured note: a scratchpad, capture, or thinking document with title, description, cues, tags, and links. Kit-specific notes (soul:Note, copia:Note, squad:Note) subclass this." .
+
+git-lex:Skill a owl:Class ;
+    rdfs:subClassOf git-lex:Thing ;
+    git-lex:foldered true ;
+    rdfs:label "Skill" ;
+    rdfs:comment "An executable skill definition with instructions, scripts, or resources projected into agent substrate harnesses. Kit-specific skills (soul:Skill, copia:Skill) subclass this." .
 
 git-lex:cue a owl:DatatypeProperty ;
     rdfs:label "cue" ;
